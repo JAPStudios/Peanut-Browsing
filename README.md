@@ -1,26 +1,45 @@
-# Peanut Browsing
+# Git Integration & Wix CLI <img align="left" src="https://user-images.githubusercontent.com/89579857/185785022-cab37bf5-26be-4f11-85f0-1fac63c07d3b.png">
 
-This repository contains Peanut Browsing's Wix/Velo website code, first-party search index, website-importing and correction tools, independent website-creation tools, and browser code.
+This repo is part of Git Integration & Wix CLI, a set of tools that allows you to write, test, and publish code for your Wix site locally on your computer. 
 
-## Repository contents
+Connect your site to GitHub, develop in your favorite IDE, test your code in real time, and publish your site from the command line.
 
-- `src/`: Wix/Velo website code connected to the existing Peanut Browsing site.
-- `apps/desktop/`: existing browser code, including navigation, importing, correction, independent website creation, preview, and export.
-- `services/index/`: first-party web crawler and SQLite FTS5/BM25 search index.
-- `services/search/`: authenticated gateway for the first-party index.
+## Set up this repository in your IDE
+This repo is connected to a Wix site. That site tracks this repo's default branch. Any code committed and pushed to that branch from your local IDE appears on the site.
 
-The crawler starts from explicitly submitted public websites, follows eligible public links across origins, applies each origin's `robots.txt` rules, and enforces bounded crawl limits. The index is not yet a continuously discovered, web-scale index of the public internet.
+Before getting started, make sure you have the following things installed:
+* [Git](https://git-scm.com/download)
+* [Node](https://nodejs.org/en/download/), version 14.8 or later.
+* [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) or [yarn](https://yarnpkg.com/getting-started/install)
+* An SSH key [added to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
-## Existing Wix site
+To set up your local environment and start coding locally, do the following:
 
-The repository is connected to the existing Peanut Browsing Wix site through Git Integration. The site is published and Velo is enabled. Committing backend code does not by itself prove that Wix has published the corresponding HTTP function; the published endpoint must be tested.
+1. Open your terminal and navigate to where you want to store the repo.
+1. Clone the repo by running `git clone <your-repository-url>`.
+1. Navigate to the repo's directory by running `cd <directory-name>`.
+1. Install the repo's dependencies by running `npm install` or `yarn install`.
+1. Install the Wix CLI by running `npm install -g @wix/cli` or `yarn global add @wix/cli`.  
+   Once you've installed the CLI globally, you can use it with any Wix site's repo.
 
-## Website importing and creation
+For more information, see [Setting up Git Integration & Wix CLI](https://support.wix.com/en/article/velo-setting-up-git-integration-wix-cli-beta).
 
-The existing code includes website importing, imported-page correction, independent website creation, preview, and static export. These capabilities are not complete merely because their code exists. Importing and correction still require end-to-end verification, safe handling of imported markup and assets, reliable preservation of page structure and behavior, and a usable interface on the intended product surface. Static export does not itself publish a site to a public domain or provide public hosting.
+## Write Velo code in your IDE
+Once your repo is set up, you can write code in it as you would in any other non-Wix project. The repo's file structure matches the [public](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#public), [backend](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#backend), and [page code](https://support.wix.com/en/article/velo-working-with-the-velo-sidebar#page-code) sections in Editor X.
 
-## First-party search service
+Learn more about [this repo's file structure](https://support.wix.com/en/article/velo-understanding-your-sites-github-repository-beta).
 
-The Wix backend search adapter calls Peanut Browsing's own index service through an authenticated gateway. The crawler stores extracted titles, URLs, and text in SQLite FTS5 and ranks results with BM25. It indexes submitted seed websites rather than continuously discovering the entire public web.
+## Test your code with the Local Editor
+The Local Editor allows you test changes made to your site in real time. The code in your local IDE is synced with the Local Editor, so you can test your changes before committing them to your repo. You can also change the site design in the Local Editor and sync it with your IDE.
 
-The production gateway requires a reachable public HTTPS deployment, a persistent index database, and the two Wix Secrets Manager values documented in `src/backend/SEARCH.md`. The Wix HTTP function and real indexed search results must be verified on the published site before first-party search can be considered operational.
+Start the Local Editor by navigating to this repo's directory in your terminal and running `wix dev`.
+
+For more information, see [Working with the Local Editor](https://support.wix.com/en/article/velo-working-with-the-local-editor-beta).
+
+## Preview and publish with the Wix CLI
+The Wix CLI is a tool that allows you to work with your site locally from your computer's terminal. You can use it to build a preview version of your site and publish it. You can also use the CLI to install [approved npm packages](https://support.wix.com/en/article/velo-working-with-npm-packages) to your site.
+
+Learn more about [working with the Wix CLI](https://support.wix.com/en/article/velo-working-with-the-wix-cli-beta).
+
+## Invite contributors to work with you
+Git Integration & Wix CLI extends Editor X's [concurrent editing](https://support.wix.com/en/article/editor-x-about-concurrent-editing) capabilities. Invite other developers as collaborators on your [site](https://support.wix.com/en/article/inviting-people-to-contribute-to-your-site) and your [GitHub repo](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository). Multiple developers can work on a site's code at once.
